@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a11">
+  <meta name="description" content="FluxPlay — player de IPTV para assistir sua lista M3U ou Xtream Codes com canais ao vivo, filmes, séries, guia de programação e favoritos.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FluxPlay">
+  <title>FluxPlay — Sua TV, seus canais</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/onboarding.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/guide.css">
+  <link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+
+  <!-- Sprite de ícones (SVG) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12.5-7.5a1 1 0 0 0 0-1.7L8.52 3.65A1 1 0 0 0 7 4.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.7 6.6 8.5H3v7h3.6l4.4 3.8z"/><path d="m16 9 6 6M22 9l-6 6"/></symbol>
+    <symbol id="i-volume-1" viewBox="0 0 24 24"><path d="M11 4.7 6.6 8.5H3v7h3.6l4.4 3.8z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></symbol>
+    <symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.7 6.6 8.5H3v7h3.6l4.4 3.8z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M16 21v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></symbol>
+    <symbol id="i-pip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pip-off" viewBox="0 0 24 24"><path d="M12 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-.6 1.4M16 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 1.5-1.9M2 2l20 20"/></symbol>
+    <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8v16Z"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4Z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 13h.01M11 13h.01M15 13h.01M17 13h.01M8 16h8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.29 3.86-8.18 14.14A2 2 0 0 0 3.82 21h16.36a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.86a10 10 0 0 1 5.17-2.69M19 12.86a10 10 0 0 0-2.01-1.6M2 8.82a15 15 0 0 1 4.17-2.65M10.66 5.12A15 15 0 0 1 22 8.82M16.85 11.25a10 10 0 0 1 2.16 1.61M12 20h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8L4 10.7l6.1 1.9L12 18.4l1.9-5.8 6.1-1.9-6.1-1.9Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 18h6M9 14v4"/><rect x="16" y="9" width="6" height="11" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></symbol>
+  </svg>
+
+  <div id="app">
+    <!-- ============================ ONBOARDING ============================ -->
+    <section id="onboarding" class="onboarding" hidden>
+      <div class="onboarding-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <span class="grid-glow"></span>
+      </div>
+      <header class="onboarding-top">
+        <a class="brand" href="#" data-action="onboarding-top" aria-label="FluxPlay">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Flux<span>Play</span></span>
+        </a>
+        <span class="onboarding-top-note"><span class="dot-live"></span>Player de IPTV • TV, celular e computador</span>
+      </header>
+
+      <div class="onboarding-grid">
+        <div class="hero">
+          <span class="pill-badge"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg> TV ao vivo, filmes e séries em um só lugar</span>
+          <h1>Sua TV.<br>Seus canais.<br><span class="grad-text">Do seu jeito.</span></h1>
+          <p class="hero-lead">Transforme sua lista M3U ou Xtream Codes em um aplicativo completo. Canais ao vivo, filmes, séries, guia de programação e favoritos — tudo em uma interface feita para TV, celular e computador.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-action="focus-add">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Adicionar minha lista
+            </button>
+            <button class="btn btn-ghost btn-lg" type="button" data-action="load-demo">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Ver demonstração
+            </button>
+          </div>
+          <ul class="hero-features">
+            <li><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-tv"></use></svg></span><div><strong>Canais ao vivo</strong><small>Troque de canal com zapping rápido</small></div></li>
+            <li><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-film"></use></svg></span><div><strong>Filmes e séries</strong><small>Catálogo organizado por categoria</small></div></li>
+            <li><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span><div><strong>Guia de programação</strong><small>Agenda do dia via XMLTV (EPG)</small></div></li>
+            <li><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></span><div><strong>Favoritos e busca</strong><small>Encontre o que importa em segundos</small></div></li>
+            <li><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg></span><div><strong>Tela cheia e qualidade</strong><small>HLS, PiP e seleção de qualidade</small></div></li>
+            <li><span class="feat-icon"><svg class="icon" aria-hidden="true"><use href="#i-devices"></use></svg></span><div><strong>Feito para TV e controle</strong><small>Navegação por setas e atalhos</small></div></li>
+          </ul>
+        </div>
+
+        <div class="setup-card" id="setup-card">
+          <div class="setup-head">
+            <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg> Comece agora</span>
+            <h2>Conecte sua lista</h2>
+            <p>Escolha como sua lista foi enviada pelo seu provedor. Você pode adicionar outras listas depois.</p>
+          </div>
+          <div id="onboarding-form"></div>
+          <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> Suas informações ficam salvas somente neste dispositivo e não são enviadas para nós.</p>
+        </div>
+      </div>
+
+      <footer class="onboarding-foot">
+        <span>FluxPlay — player local inspirado nos apps de IPTV para Smart TV.</span>
+        <span>Não inclui canais. Use apenas listas que você tem direito de acessar.</span>
+      </footer>
+    </section>
+
+    <!-- ============================== APP SHELL ============================== -->
+    <div id="shell" class="shell" hidden>
+      <aside class="sidebar">
+        <a class="brand sidebar-brand" href="#" data-action="go-home" aria-label="FluxPlay — início">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Flux<span>Play</span></span>
+        </a>
+
+        <nav class="side-nav" aria-label="Navegação principal">
+          <button class="nav-item active" type="button" data-view="live">
+            <svg class="icon" aria-hidden="true"><use href="#i-tv"></use></svg><span>Canais ao vivo</span><em data-count="live">0</em>
+          </button>
+          <button class="nav-item" type="button" data-view="movies">
+            <svg class="icon" aria-hidden="true"><use href="#i-film"></use></svg><span>Filmes</span><em data-count="movies">0</em>
+          </button>
+          <button class="nav-item" type="button" data-view="series">
+            <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><span>Séries</span><em data-count="series">0</em>
+          </button>
+          <button class="nav-item" type="button" data-view="favorites">
+            <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span>Favoritos</span><em data-count="favorites">0</em>
+          </button>
+          <button class="nav-item" type="button" data-view="guide">
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Guia de TV</span>
+          </button>
+        </nav>
+
+        <div class="side-label">Lista ativa</div>
+        <button class="side-playlist" type="button" data-action="open-playlists" title="Gerenciar listas">
+          <span class="sp-icon"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></span>
+          <span class="sp-text"><strong id="side-playlist-name">—</strong><small id="side-playlist-meta">—</small></span>
+          <svg class="icon sp-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        </button>
+
+        <div class="side-spacer"></div>
+
+        <div class="side-actions">
+          <button class="btn btn-primary btn-block" type="button" data-action="open-add">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Adicionar lista
+          </button>
+          <button class="side-link" type="button" data-action="open-settings">
+            <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg> Configurações
+          </button>
+          <button class="side-link" type="button" data-action="open-shortcuts">
+            <svg class="icon" aria-hidden="true"><use href="#i-keyboard"></use></svg> Atalhos do controle
+          </button>
+        </div>
+        <div class="side-foot"><span class="version-dot"></span> FluxPlay · player local</div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <a class="brand mobile-brand" href="#" data-action="go-home" aria-label="FluxPlay — início">
+            <span class="brand-mark brand-mark-sm" aria-hidden="true"></span>
+            <span class="brand-name">Flux<span>Play</span></span>
+          </a>
+          <div class="search-box" role="search">
+            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="search-input" type="search" placeholder="Buscar canais, filmes e séries..." autocomplete="off" spellcheck="false" aria-label="Buscar na lista">
+            <button id="search-clear" class="search-clear" type="button" data-action="clear-search" aria-label="Limpar busca" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+          <div class="topbar-actions">
+            <button class="playlist-chip" type="button" data-action="open-playlists" title="Gerenciar listas">
+              <span class="chip-dot" aria-hidden="true"></span>
+              <span class="pc-text"><small>Lista ativa</small><strong id="top-playlist-name">—</strong></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+            <button class="icon-btn" id="btn-refresh" type="button" data-action="refresh-list" aria-label="Atualizar lista" title="Atualizar lista">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+            </button>
+            <button class="icon-btn hide-mobile" type="button" data-action="open-shortcuts" aria-label="Atalhos de teclado" title="Atalhos de teclado">
+              <svg class="icon" aria-hidden="true"><use href="#i-keyboard"></use></svg>
+            </button>
+            <button class="icon-btn" type="button" data-action="open-settings" aria-label="Configurações" title="Configurações">
+              <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="content" id="content" tabindex="-1">
+          <div id="view-header"></div>
+          <div id="view-body"></div>
+        </main>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <button class="bnav-item active" type="button" data-view="live">
+          <svg class="icon" aria-hidden="true"><use href="#i-tv"></use></svg><span>Ao vivo</span>
+        </button>
+        <button class="bnav-item" type="button" data-view="movies">
+          <svg class="icon" aria-hidden="true"><use href="#i-film"></use></svg><span>Filmes</span>
+        </button>
+        <button class="bnav-item" type="button" data-view="series">
+          <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><span>Séries</span>
+        </button>
+        <button class="bnav-item" type="button" data-view="favorites">
+          <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span>Favoritos</span>
+        </button>
+        <button class="bnav-item" type="button" data-view="guide">
+          <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Guia</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============================== PLAYER ============================== -->
+  <div id="player" class="player" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo">
+    <div class="player-stage" id="player-stage">
+      <video id="video" playsinline preload="metadata"></video>
+    </div>
+
+    <header class="player-top">
+      <button class="player-btn" id="btn-back" type="button" aria-label="Voltar e fechar player" title="Voltar (Esc)">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+      </button>
+      <div class="player-heading">
+        <span class="player-badge" id="player-badge">AO VIVO</span>
+        <div class="player-heading-text">
+          <h2 id="player-title"></h2>
+          <p id="player-sub"></p>
+        </div>
+      </div>
+      <div class="player-top-actions">
+        <div class="player-quality" id="player-quality-wrap" hidden>
+          <label for="player-quality">Qualidade</label>
+          <select id="player-quality" aria-label="Qualidade do vídeo"></select>
+        </div>
+        <button class="player-btn" id="btn-pip" type="button" aria-label="Picture-in-picture" title="Picture-in-picture">
+          <svg class="icon" aria-hidden="true"><use href="#i-pip"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="player-center">
+      <div class="player-spinner" id="player-spinner" hidden aria-hidden="true"><span></span></div>
+      <button class="player-big-play" id="player-big-play" type="button" hidden aria-label="Reproduzir">
+        <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+      </button>
+      <div class="player-error" id="player-error" hidden role="alert">
+        <div class="player-error-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg></div>
+        <h3>Não foi possível reproduzir</h3>
+        <p id="player-error-text"></p>
+        <div class="player-error-actions">
+          <button class="btn btn-primary" id="btn-retry" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg> Tentar novamente</button>
+          <button class="btn btn-ghost" id="btn-error-back" type="button">Voltar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-zap" id="player-zap" hidden></div>
+
+    <footer class="player-bottom">
+      <div class="player-progress">
+        <span class="player-live-pill" id="player-live-pill" hidden><i></i> AO VIVO</span>
+        <div class="seek-wrap" id="player-seek-wrap">
+          <span id="time-cur">0:00</span>
+          <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Progresso do vídeo">
+          <span id="time-dur">0:00</span>
+        </div>
+      </div>
+      <div class="player-controls-row">
+        <div class="pc-left">
+          <button class="player-btn" id="btn-prev" type="button" aria-label="Canal anterior" title="Canal anterior (↑)">
+            <svg class="icon" aria-hidden="true"><use href="#i-skip-back"></use></svg>
+          </button>
+          <button class="player-btn player-btn-main" id="btn-play" type="button" aria-label="Pausar" title="Reproduzir/Pausar (Espaço)">
+            <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
+          </button>
+          <button class="player-btn" id="btn-next" type="button" aria-label="Próximo canal" title="Próximo canal (↓)">
+            <svg class="icon" aria-hidden="true"><use href="#i-skip-forward"></use></svg>
+          </button>
+          <div class="volume-group">
+            <button class="player-btn" id="btn-mute" type="button" aria-label="Silenciar" title="Silenciar (M)">
+              <svg class="icon" aria-hidden="true"><use href="#i-volume-2"></use></svg>
+            </button>
+            <input type="range" id="vol" min="0" max="1" step="0.02" value="0.9" aria-label="Volume">
+          </div>
+        </div>
+        <div class="pc-right">
+          <button class="player-btn" id="btn-fullscreen" type="button" aria-label="Tela cheia" title="Tela cheia (F)">
+            <svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================== OVERLAYS ============================== -->
+  <div id="modal-root" class="modal-backdrop" hidden></div>
+
+  <div id="loader" class="loader-overlay" hidden role="status" aria-live="polite">
+    <div class="loader-card">
+      <span class="brand-mark brand-mark-xl loader-mark" aria-hidden="true"></span>
+      <div class="loader-spinner" aria-hidden="true"></div>
+      <h2 id="loader-title">Carregando…</h2>
+      <p id="loader-text"></p>
+      <small id="loader-sub">Listas grandes podem levar alguns segundos.</small>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="vendor/hls.min.js" defer></script>
+  <script src="js/m3u.js" defer></script>
+  <script src="js/epg.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/player.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
