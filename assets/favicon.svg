@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FluxPlay">
+  <defs>
+    <linearGradient id="fp-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5f3d"/>
+      <stop offset="0.55" stop-color="#ff7a2f"/>
+      <stop offset="1" stop-color="#ffb224"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#fp-g)"/>
+  <path d="M26 19.2v25.6a2 2 0 0 0 3.05 1.72l21.3-12.8a2 2 0 0 0 0-3.44L29.05 17.48A2 2 0 0 0 26 19.2Z" fill="#1b100b"/>
+</svg>

@@ -1,0 +1,246 @@
+/* FluxPlay — grades e cards de canais, filmes e séries. */
+
+.media-grid { display: grid; gap: 20px 16px; }
+.live-grid { grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); }
+.poster-grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 24px 16px; }
+
+.media-card-wrap { position: relative; min-width: 0; }
+.media-card-wrap:hover .fav-btn,
+.media-card-wrap:focus-within .fav-btn { transform: translateY(-4px); }
+.media-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.media-card:hover { transform: translateY(-4px); }
+.media-card:focus-visible, .kbd-nav .media-card:focus { outline: none; transform: translateY(-4px); }
+
+.card-art {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  background:
+    radial-gradient(120% 120% at 15% 0%, hsl(var(--h, 220) 80% 55% / 0.56), transparent 58%),
+    radial-gradient(90% 80% at 90% 100%, hsl(calc(var(--h, 220) + 40) 78% 52% / 0.34), transparent 62%),
+    linear-gradient(145deg, hsl(var(--h, 220) 48% 24%), #0c1220 78%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.poster-grid .card-art { aspect-ratio: 2 / 3; border-radius: 16px; }
+.media-card:hover .card-art,
+.media-card:focus-visible .card-art,
+.kbd-nav .media-card:focus .card-art {
+  border-color: rgba(255, 178, 36, 0.68);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(255, 178, 36, 0.26);
+}
+.card-art::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  z-index: 3;
+  background: linear-gradient(180deg, transparent, rgba(5, 8, 14, 0.72));
+  pointer-events: none;
+}
+.art-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.17);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.8vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+.poster-grid .art-watermark { align-items: flex-start; padding-top: 17%; font-size: clamp(3rem, 6vw, 5.2rem); color: rgba(255, 255, 255, 0.12); }
+.card-art.has-logo .art-watermark { display: flex; }
+.card-art:not(.has-logo) .art-watermark { display: none; }
+
+.art-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  user-select: none;
+}
+.poster-grid .art-fallback { font-size: clamp(2rem, 4vw, 2.8rem); }
+.card-art.has-logo .art-fallback { display: none; }
+.card-art.has-logo.logo-failed .art-fallback { display: flex; }
+.card-art.has-logo.logo-failed .art-watermark { display: none; }
+
+.card-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: auto;
+  height: auto;
+  max-width: 66%;
+  max-height: 54%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
+  pointer-events: none;
+}
+.poster-grid .card-logo { max-width: 74%; max-height: 44%; }
+.card-art.logo-failed .card-logo { display: none; }
+
+.card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 23px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(6, 9, 15, 0.72);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 750;
+  letter-spacing: 0.065em;
+  line-height: 1;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.card-badge.live { background: rgba(226, 40, 65, 0.93); border-color: rgba(255, 255, 255, 0.18); }
+.card-badge.live::before { content: ''; width: 6px; height: 6px; flex: none; border-radius: 50%; background: #fff; animation: pulseDot 1.8s ease-in-out infinite; }
+.card-badge.movie { color: #ffe0a8; }
+.card-badge.series { color: #d5cfff; }
+
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 7;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 9, 15, 0.56);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.fav-btn .icon { width: 17px; height: 17px; stroke-width: 2.1; }
+.fav-btn:hover { transform: scale(1.09); background: rgba(6, 9, 15, 0.82); border-color: rgba(255, 255, 255, 0.36); }
+.fav-btn.active { color: #ff6c78; background: rgba(255, 80, 102, 0.2); border-color: rgba(255, 108, 122, 0.55); }
+.fav-btn.active .icon { fill: currentColor; }
+
+.card-play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.93);
+  color: #111622;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+  pointer-events: none;
+}
+.card-play .icon { width: 16px; height: 16px; margin-left: 2px; }
+.media-card:hover .card-play,
+.media-card:focus-visible .card-play,
+.kbd-nav .media-card:focus .card-play { transform: scale(1.12); background: var(--brand-2); }
+
+.card-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 3px; }
+.card-title {
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.card-meta { display: block; margin: 0; color: var(--muted); font-size: 0.75rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-now {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffcb7e;
+  font-size: 0.73rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-now::before { content: ''; width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--brand); }
+.poster-grid .card-title { min-height: 2.6em; }
+
+/* Carregar mais */
+.load-more-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 34px 0 8px; }
+.load-more-wrap .remaining { color: var(--dim); font-size: 0.76rem; }
+#load-sentinel { width: 100%; height: 1px; }
+.load-more-wrap .btn { min-width: 190px; }
+
+@media (min-width: 1900px) {
+  .live-grid { grid-template-columns: repeat(auto-fill, minmax(222px, 1fr)); }
+  .poster-grid { grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); }
+}
+@media (max-width: 560px) {
+  .media-grid { gap: 16px 12px; }
+  .live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .card-art { border-radius: 13px; }
+  .poster-grid .card-art { border-radius: 14px; }
+  .card-title { font-size: 0.83rem; }
+  .card-meta { font-size: 0.71rem; }
+  .card-now { font-size: 0.69rem; }
+  .card-play { width: 31px; height: 31px; right: 9px; bottom: 9px; }
+  .card-play .icon { width: 14px; height: 14px; }
+  .fav-btn { width: 32px; height: 32px; top: 7px; right: 7px; }
+  .fav-btn .icon { width: 16px; height: 16px; }
+  .card-badge { top: 8px; left: 8px; height: 21px; padding: 0 6px; font-size: 0.56rem; }
+  .art-watermark { font-size: 2.4rem; }
+  .card-art:not(.has-logo) .art-fallback { font-size: 1.8rem; }
+}
